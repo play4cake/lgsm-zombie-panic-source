@@ -1,0 +1,35 @@
+// chat_messages.as
+// Writes one message to the chat every 2 minutes, in order, then starts over.
+// setup.sh puts SERVER_NAME from .env into the text. Colors: {red}, {yellow}, {limegreen}, {blue}, {default}.
+
+const float SECONDS_BETWEEN = 120.0f;
+
+array<string> g_Messages =
+{
+	"Welcome to {limegreen}@SERVER_NAME@{default}!",
+	"Tired of this map? Type {limegreen}rtv{default} in chat to vote for a map change.",
+	"Want a specific map? Type {limegreen}nominate <map>{default}, see all maps with {limegreen}nominatelist{default}.",
+	"A vote for the next map starts 5 minutes before the map ends.",
+	"All-talk is on - everyone can hear everyone.",
+	"Survivors win as a team - don't run off alone!"
+};
+
+uint g_Next = 0;
+
+void OnPluginInit()
+{
+	PluginData::SetName( "Chat Messages" );
+	PluginData::SetAuthor( "play4cake" );
+}
+
+void OnMatchBegin()
+{
+	SendNextMessage();
+}
+
+void SendNextMessage()
+{
+	Chat.PrintToChat( all, "{yellow}[{red}@SERVER_NAME@{yellow}] {default}" + g_Messages[ g_Next ] );
+	g_Next = ( g_Next + 1 ) % g_Messages.length();
+	Schedule::Task( SECONDS_BETWEEN, "SendNextMessage" );
+}

@@ -1,0 +1,36 @@
+# Zombie Panic! Source dedicated server (LinuxGSM) for Docker.
+# Settings come from .env (docker compose reads it automatically).
+# First run:  sudo ./setup.sh && docker compose up -d && sudo ./setup.sh --finish
+
+services:
+  zps:
+    image: ${IMAGE:?run "cp .env.example .env" first}
+    container_name: ${CONTAINER_NAME:-lgsm-zps}
+    restart: unless-stopped
+    # No core dumps: a crash loop would fill the disk
+    ulimits:
+      core: 0
+    # Same as on our own servers. The default seccomp profile was not tested with this game
+    security_opt:
+      - seccomp=unconfined
+    ports:
+      # Game and server browser. The same port inside and outside: the server reports it to Steam.
+      # RCON (TCP on the same port) is not published on purpose.
+      - "${PORT:-27015}:${PORT:-27015}/udp"
+    volumes:
+      - ${DATA_DIR:-./data}:/data
+    stop_grace_period: 1m
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "5"
+    healthcheck:
+      # srcds_run restarts a crashed srcds_linux every 10 seconds, so "the process exists" is not enough:
+      # healthy = the same process has been alive for 60+ seconds and is not a zombie.
+      test: ["CMD-SHELL", "p=$$(pgrep -xo srcds_linux) && [ $$(ps -o etimes= -p $$p) -ge 60 ] && ps -o stat= -p $$p | grep -qv Z"]
+      interval: 90s
+      timeout: 10s
+      # the first start downloads the game (about 7.4 GB)
+      start_period: 30m
+      retries: 4

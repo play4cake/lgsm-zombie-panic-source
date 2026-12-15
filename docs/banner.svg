@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a100c"/>
+      <stop offset="1" stop-color="#1d3022"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#sky)"/>
+  <path d="M0 320 V293 H70 V299 H154 V268 H200 V279 H246 V270 H292 V300 H350 V275 H396 V298 H480 V297 H538 V299 H622 V288 H668 V277 H714 V288 H760 V294 H806 V276 H876 V268 H934 V283 H980 V296 H1038 V279 H1096 V298 H1142 V289 H1188 V268 H1272 V282 H1280 V320 Z" fill="#0c150f"/>
+<g transform="translate(84,62) scale(0.766)">
+  <defs>
+    <linearGradient id="bgb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a1e"/>
+      <stop offset="1" stop-color="#0b120d"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bgb)" stroke="#2f4a35" stroke-width="4"/>
+  <!-- head -->
+  <path d="M68 112 a60 60 0 0 1 120 0 v36 q0 14 -14 18 l-6 2 v22 q0 12 -12 12 h-56 q-12 0 -12 -12 v-22 l-6 -2 q-14 -4 -14 -18 z" fill="#9bd15b"/>
+  <!-- scar -->
+  <g stroke="#1a2a1c" stroke-width="6" stroke-linecap="round">
+    <path d="M140 66 l22 18"/><path d="M144 82 l10 -12"/><path d="M155 91 l10 -12"/>
+  </g>
+  <!-- eyes: one open, one crossed out -->
+  <circle cx="103" cy="122" r="17" fill="#0f1a12"/>
+  <circle cx="107" cy="118" r="5" fill="#e5484d"/>
+  <path d="M141 110 l24 24 M165 110 l-24 24" stroke="#0f1a12" stroke-width="10" stroke-linecap="round"/>
+  <!-- stitched mouth -->
+  <path d="M104 172 h48" stroke="#0f1a12" stroke-width="7" stroke-linecap="round"/>
+  <path d="M114 163 v18 M128 163 v18 M142 163 v18" stroke="#0f1a12" stroke-width="6" stroke-linecap="round"/>
+</g>
+  <text x="330" y="148" font-family="DejaVu Sans, Noto Sans, sans-serif" font-weight="bold" font-size="58" letter-spacing="3" fill="#b5e37a">ZOMBIE PANIC! SOURCE</text>
+  <text x="332" y="194" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="26" letter-spacing="6" fill="#e6efe2">DEDICATED SERVER</text>
+  <text x="332" y="234" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="18" letter-spacing="2" fill="#93b597">LinuxGSM  ·  Docker  ·  Podman  ·  vanilla or bots</text>
+</svg>

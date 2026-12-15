@@ -1,0 +1,15 @@
+# real settings (GSLT, passwords) stay local
+.env*
+!.env.example
+# game files, configs with secrets, logs
+data/
+data-*/
+# compiled plugins and downloaded archives
+*.smx
+*.tar.gz
+*.deb
+# editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

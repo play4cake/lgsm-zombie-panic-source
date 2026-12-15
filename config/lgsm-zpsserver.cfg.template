@@ -1,0 +1,45 @@
+##################################
+# LinuxGSM config for Zombie Panic! Source (zpsserver).
+# Rendered by setup.sh from .env. Edit .env and run setup.sh again,
+# don't edit the rendered file by hand: it is overwritten every time.
+# Docs: https://docs.linuxgsm.com/configuration/start-parameters
+##################################
+
+## Server
+# Name in the server browser (also set in the game's own zpsserver.cfg)
+servername="@SERVER_NAME@"
+# Leave 0.0.0.0 inside a container
+ip="0.0.0.0"
+# Game port (UDP). The client and SourceTV ports are not published
+port="@PORT@"
+clientport="@CLIENT_PORT@"
+sourcetvport="@TV_PORT@"
+# First map after start
+defaultmap="@DEFAULT_MAP@"
+maxplayers="@MAX_PLAYERS@"
+# Game Server Login Token (app id 17500): https://steamcommunity.com/dev/managegameservers
+gslt="@GSLT@"
+
+# LinuxGSM does not pass the token to this game by itself, so it is added here
+startparameters="-game zps -strictportbind -ip ${ip} -port ${port} +clientport ${clientport} +tv_port ${sourcetvport} +hostname '${servername}' ${gslt:++sv_setsteamaccount ${gslt}} +map ${defaultmap} +servercfgfile ${servercfg} -maxplayers ${maxplayers}"
+
+## LinuxGSM
+stats="off"
+displayip="0.0.0.0"
+# Update the game on every start (plus the hourly update check inside the image)
+updateonstart="on"
+consolelogging="on"
+logdays="@LOG_DAYS@"
+querydelay="12"
+ansi="on"
+sleeptime="0.5"
+steammaster="true"
+
+## Query
+querymode="2"
+querytype="protocol-valve"
+
+## Game details, do not edit
+gamename="Zombie Panic! Source"
+engine="source"
+glibc="2.15"

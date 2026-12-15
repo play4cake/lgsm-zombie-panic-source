@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a1e"/>
+      <stop offset="1" stop-color="#0b120d"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)" stroke="#2f4a35" stroke-width="4"/>
+  <!-- head -->
+  <path d="M68 112 a60 60 0 0 1 120 0 v36 q0 14 -14 18 l-6 2 v22 q0 12 -12 12 h-56 q-12 0 -12 -12 v-22 l-6 -2 q-14 -4 -14 -18 z" fill="#9bd15b"/>
+  <!-- scar -->
+  <g stroke="#1a2a1c" stroke-width="6" stroke-linecap="round">
+    <path d="M140 66 l22 18"/><path d="M144 82 l10 -12"/><path d="M155 91 l10 -12"/>
+  </g>
+  <!-- eyes: one open, one crossed out -->
+  <circle cx="103" cy="122" r="17" fill="#0f1a12"/>
+  <circle cx="107" cy="118" r="5" fill="#e5484d"/>
+  <path d="M141 110 l24 24 M165 110 l-24 24" stroke="#0f1a12" stroke-width="10" stroke-linecap="round"/>
+  <!-- stitched mouth -->
+  <path d="M104 172 h48" stroke="#0f1a12" stroke-width="7" stroke-linecap="round"/>
+  <path d="M114 163 v18 M128 163 v18 M142 163 v18" stroke="#0f1a12" stroke-width="6" stroke-linecap="round"/>
+</svg>

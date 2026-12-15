@@ -1,0 +1,9 @@
+{
+   "config" : {
+      "countdown" : 15,
+      "language" : "english",
+      "mode" : 1,
+      "player_percentage" : 50.0,
+      "waittimer" : 30.0
+   }
+}

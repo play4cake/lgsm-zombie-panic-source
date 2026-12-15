@@ -1,0 +1,39 @@
+// Lines that start with // are comments, Zombie Panic! Source ignores them.
+//
+// The game ships this file, so a big game update can overwrite it.
+// Run "sudo ./setup.sh --finish" again to put it back.
+//
+// "script"   = file in data/scripts/plugins
+// "lifetime" = "SERVER" if the plugin must not be reloaded, else "HOTRELOADABLE"
+{
+	"plugins": [
+		{
+			"name": "Custom Flag Fix",
+			"author": "play4cake",
+			"version": "1.0.0",
+			"script": "fix_custom_flag.as",
+			"lifetime": "HOTRELOADABLE"
+		},
+		{
+			"name": "Chat Messages",
+			"author": "play4cake",
+			"version": "1.0.0",
+			"script": "chat_messages.as",
+			"lifetime": "HOTRELOADABLE"
+		},
+		{
+			"name": "Rock The Vote",
+			"author": "JonnyBoy0719",
+			"version": "1.0.0.0",
+			"script": "rockthevote.as",
+			"lifetime": "HOTRELOADABLE"
+		},
+		{
+			"name": "Map Chooser",
+			"author": "JonnyBoy0719",
+			"version": "1.0.5",
+			"script": "mapchooser.as",
+			"lifetime": "HOTRELOADABLE"
+		}
+	]
+}
