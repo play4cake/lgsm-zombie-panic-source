@@ -40,7 +40,7 @@ sv_tags ""
 // 0 = cheats off.
 // 1 = cheats on.
 // Default: sv_cheats 0
-// Reccomended: sv_cheats 0
+// Recommended: sv_cheats 0
 sv_cheats 0
 
 // Friendly fire - Allows players to injure other members of their team.
