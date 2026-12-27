@@ -23,6 +23,7 @@
 | [📦 What you need](#en-what-you-need) | [📦 Что нужно](#ru-what-you-need) |
 | [🚀 Start with Docker](#en-start-with-docker) | [🚀 Запуск в Docker](#ru-start-with-docker) |
 | [🦭 Start with Podman](#en-start-with-podman) | [🦭 Запуск в Podman](#ru-start-with-podman) |
+| [🧰 Without compose: docker run, podman run](#en-without-compose) | [🧰 Без compose: docker run, podman run](#ru-without-compose) |
 | [🔗 How to join](#en-how-to-join) | [🔗 Как подключиться](#ru-how-to-join) |
 | [⚙️ Settings (.env)](#en-settings-env) | [⚙️ Настройки (.env)](#ru-settings-env) |
 | [🗺️ Maps, votes and chat](#en-maps-and-chat) | [🗺️ Карты, голосования и чат](#ru-maps-and-chat) |
@@ -112,6 +113,31 @@ sudo ./setup.sh --finish
 ```
 
 The server starts again after a reboot on its own. Logs: `journalctl -u lgsm-zps -f`
+
+<a id="en-without-compose"></a>
+## 🧰 Without compose: docker run, podman run
+
+`podman compose up -d` works with the same `compose.yaml` (Podman needs `podman-compose` or the Docker compose plugin for that).
+
+No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are, and the first line loads `.env` into your shell:
+
+```bash
+sudo ./setup.sh                # writes the LinuxGSM config, as above
+set -a; . ./.env; set +a      # the same .env as for compose
+docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
+  --ulimit core=0 --security-opt seccomp=unconfined \
+  -p "${PORT:-27015}:${PORT:-27015}/udp" \
+  -v "$(readlink -m "${DATA_DIR:-./data}"):/data" \
+  --health-cmd 'p=$(pgrep -xo srcds_linux) && [ $(ps -o etimes= -p $p) -ge 60 ] && ps -o stat= -p $p | grep -qv Z' \
+  --health-interval 90s --health-timeout 10s --health-start-period 30m --health-retries 4 \
+  --stop-timeout 60 --log-opt max-size=2m --log-opt max-file=5 \
+  "$IMAGE"
+```
+
+Then `sudo ./setup.sh --finish`, as above: it finds the container by its name, with or without compose.
+
+- 🦭 **Podman:** the same command with `sudo podman run`. On SELinux systems (Fedora, RHEL, Rocky) write `/data:Z` instead of `/data`. After a reboot a `podman run` container starts again only with `podman-restart.service` turned on, so for a server the Quadlet unit above is better.
+- 📜 Logs: `docker logs -f lgsm-zps`. Stop and remove: `docker rm -f lgsm-zps` (the game stays in `DATA_DIR`). Update the image: `docker pull` the same image, `docker rm -f lgsm-zps` and run the command again.
 
 <a id="en-how-to-join"></a>
 ## 🔗 How to join
@@ -325,6 +351,31 @@ sudo ./setup.sh --finish
 ```
 
 После перезагрузки сервер поднимется сам. Логи: `journalctl -u lgsm-zps -f`
+
+<a id="ru-without-compose"></a>
+## 🧰 Без compose: docker run, podman run
+
+`podman compose up -d` работает с тем же `compose.yaml` (Podman'у для этого нужен `podman-compose` или плагин Docker compose).
+
+Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть, а первая строка загружает `.env` в вашу оболочку:
+
+```bash
+sudo ./setup.sh                # создаст конфиг LinuxGSM, как выше
+set -a; . ./.env; set +a      # тот же .env, что и для compose
+docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
+  --ulimit core=0 --security-opt seccomp=unconfined \
+  -p "${PORT:-27015}:${PORT:-27015}/udp" \
+  -v "$(readlink -m "${DATA_DIR:-./data}"):/data" \
+  --health-cmd 'p=$(pgrep -xo srcds_linux) && [ $(ps -o etimes= -p $p) -ge 60 ] && ps -o stat= -p $p | grep -qv Z' \
+  --health-interval 90s --health-timeout 10s --health-start-period 30m --health-retries 4 \
+  --stop-timeout 60 --log-opt max-size=2m --log-opt max-file=5 \
+  "$IMAGE"
+```
+
+Потом `sudo ./setup.sh --finish`, как выше: он находит контейнер по имени, с compose и без.
+
+- 🦭 **Podman:** та же команда с `sudo podman run`. На системах с SELinux (Fedora, RHEL, Rocky) пишите `/data:Z` вместо `/data`. Контейнер из `podman run` после перезагрузки поднимется сам, только если включён `podman-restart.service`, поэтому для сервера лучше юнит Quadlet выше.
+- 📜 Логи: `docker logs -f lgsm-zps`. Остановить и удалить: `docker rm -f lgsm-zps` (игра останется в `DATA_DIR`). Обновить образ: `docker pull` того же образа, `docker rm -f lgsm-zps` и снова команда выше.
 
 <a id="ru-how-to-join"></a>
 ## 🔗 Как подключиться
