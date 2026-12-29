@@ -11,6 +11,14 @@
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
 </p>
 
+<p align="center">
+  <img src="docs/badges/achievements.svg" alt="Steam achievements work in vanilla mode">
+  <img src="docs/badges/bots.svg" alt="15 bots and one free slot in bots mode">
+  <img src="docs/badges/maps.svg" alt="27 maps in the cycle, 25 with nav meshes">
+  <img src="docs/badges/health-check.svg" alt="Health check that notices a crash loop">
+  <img src="docs/badges/languages.svg" alt="Documentation in English and Russian">
+</p>
+
 <a id="contents"></a>
 
 ## 📖 Contents · Содержание
@@ -43,6 +51,14 @@ on Docker or Podman.
 One repo, two kinds of server: **vanilla** with Steam achievements, or **bots** that fill the empty slots.
 These are the same settings we run on our own servers.
 
+| | At a glance |
+| --- | --- |
+| 🎮 Game | Zombie Panic! Source, 16 slots, 45 minutes per map |
+| 🗺️ Maps | 27 stock maps with votes in the chat: `rtv`, `nominate` |
+| 🔑 Setup | two runs of `setup.sh`: before the first start and after the download |
+| 🐳 Runs on | LinuxGSM image pinned by digest, with Docker compose, `docker run`, `podman run` or Podman Quadlet |
+| 📦 Needs | about 2 GB of free RAM, 15 GB of disk, a free GSLT token, UDP 27015 |
+
 <a id="en-what-you-get"></a>
 ## ✨ What you get
 
@@ -53,6 +69,8 @@ These are the same settings we run on our own servers.
 - 🩺 **Honest health check.** It notices a crash loop, not only a missing process.
 - 🐳 **Docker or 🦭 Podman.** `compose.yaml` for Docker, a Quadlet unit for Podman.
 - 🔒 **No secrets in git.** The token and passwords live in `.env`, which is in `.gitignore`.
+
+<p align="center"><img src="docs/how-it-works.png" alt="How it works: setup.sh writes the LinuxGSM config, the container downloads the game, setup.sh --finish adds the 32-bit libraries and our files; then vanilla mode with achievements or bots mode with SourceMod and NavBot" width="100%"></p>
 
 <a id="en-vanilla-or-bots"></a>
 ## 🧟 Vanilla or bots
@@ -67,6 +85,8 @@ These are the same settings we run on our own servers.
 
 Both modes: 16 slots, 45 minutes per map, 27 stock maps, all-talk on, AFK kick off.
 There are no achievements with bots because the game turns them off when a bot is on the server.
+
+<p align="center"><img src="docs/bots-slots.png" alt="16 slots in bots mode: 15 bots and a free slot when nobody plays, 14 bots with one player, 11 with four, 5 with ten, no bots with fifteen or sixteen" width="100%"></p>
 
 Want both? Clone the repo twice and give the second copy its own `PORT`, `CONTAINER_NAME` and `GSLT`.
 
@@ -94,6 +114,8 @@ sudo ./setup.sh                # writes the LinuxGSM config
 docker compose up -d           # downloads the game, about 7.4 GB
 sudo ./setup.sh --finish       # waits for the download, sets up the game, restarts
 ```
+
+<p align="center"><img src="docs/terminal-setup.svg" alt="Animated terminal: setup.sh, docker compose up, setup.sh --finish and check-vanilla.sh with the result vanilla" width="100%"></p>
 
 Don't skip the last step. Until then the server restarts in a loop with "Segmentation fault", that's expected.
 
@@ -183,6 +205,8 @@ New `CONTAINER_NAME`? Remove the old container first: `docker compose down` befo
 - 💬 Chat messages: [`config/plugins/chat_messages.as.template`](config/plugins/chat_messages.as.template), one every 2 minutes.
 - 🎛️ Game settings: [`config/zpsserver.cfg.template`](config/zpsserver.cfg.template).
 
+<p align="center"><img src="docs/chat-and-votes.png" alt="Six chat messages, one every 2 minutes, and the vote commands rtv, nominate and nominatelist" width="100%"></p>
+
 Edit these files, not the copies in `data/`, then run `sudo ./setup.sh --finish`.
 
 <a id="en-bots"></a>
@@ -198,6 +222,8 @@ Edit these files, not the copies in `data/`, then run `sudo ./setup.sh --finish`
 | 🗺️ [`bots/navmesh/`](bots/navmesh) | Ready nav meshes for 25 of the 27 maps |
 | 🧠 [`bots/configs/navbot/`](bots/configs/navbot) | 20 "normal" profiles: slower aim, 0.3–0.45 s reaction, different hearing and character |
 | 🎛️ [`bots/cfg/`](bots/cfg) | Settings of the helper plugins |
+
+<p align="center"><img src="docs/maps.png" alt="27 maps of the cycle: 25 have a nav mesh for bots, zpo_aquatica and zpo_frozenheart do not" width="100%"></p>
 
 Good to know:
 
@@ -281,6 +307,14 @@ Third-party files: [THIRD-PARTY.md](THIRD-PARTY.md).
 Один репозиторий, два вида сервера: **ваниль** с ачивками Steam или **боты**, которые занимают пустые места.
 Это те же настройки, что стоят на наших серверах.
 
+| | Коротко |
+| --- | --- |
+| 🎮 Игра | Zombie Panic! Source, 16 мест, 45 минут на карту |
+| 🗺️ Карты | 27 стандартных карт, голосования в чате: `rtv`, `nominate` |
+| 🔑 Установка | два запуска `setup.sh`: до первого старта и после загрузки игры |
+| 🐳 Где работает | образ LinuxGSM, закреплённый по digest: Docker compose, `docker run`, `podman run` или Podman Quadlet |
+| 📦 Что нужно | около 2 ГБ свободной памяти, 15 ГБ на диске, бесплатный токен GSLT, UDP 27015 |
+
 <a id="ru-what-you-get"></a>
 ## ✨ Что внутри
 
@@ -291,6 +325,8 @@ Third-party files: [THIRD-PARTY.md](THIRD-PARTY.md).
 - 🩺 **Честная проверка здоровья.** Замечает цикл падений, а не только отсутствие процесса.
 - 🐳 **Docker или 🦭 Podman.** `compose.yaml` для Docker и юнит Quadlet для Podman.
 - 🔒 **Без секретов в git.** Токен и пароли лежат в `.env`, он в `.gitignore`.
+
+<p align="center"><img src="docs/how-it-works.png" alt="Как устроено: setup.sh пишет конфиг LinuxGSM, контейнер скачивает игру, setup.sh --finish добавляет 32-битные библиотеки и наши файлы; дальше ваниль с ачивками или боты на SourceMod и NavBot" width="100%"></p>
 
 <a id="ru-vanilla-or-bots"></a>
 ## 🧟 Ваниль или боты
@@ -305,6 +341,8 @@ Third-party files: [THIRD-PARTY.md](THIRD-PARTY.md).
 
 В обоих режимах: 16 мест, 45 минут на карту, 27 стандартных карт, общий голосовой чат, за AFK не выкидывает.
 С ботами ачивок нет, потому что игра отключает их, когда на сервере есть бот.
+
+<p align="center"><img src="docs/bots-slots.png" alt="16 мест в режиме ботов: 15 ботов и свободное место, когда никого нет, 14 ботов с одним игроком, 11 с четырьмя, 5 с десятью, без ботов с пятнадцатью и шестнадцатью" width="100%"></p>
 
 Нужны оба? Склонируйте репозиторий дважды и задайте второй копии свои `PORT`, `CONTAINER_NAME` и `GSLT`.
 
@@ -332,6 +370,8 @@ sudo ./setup.sh                # создаст конфиг LinuxGSM
 docker compose up -d           # скачает игру, около 7,4 ГБ
 sudo ./setup.sh --finish       # дождётся загрузки, настроит игру и перезапустит
 ```
+
+<p align="center"><img src="docs/terminal-setup.svg" alt="Анимированный терминал: setup.sh, docker compose up, setup.sh --finish и check-vanilla.sh с результатом vanilla" width="100%"></p>
 
 Последний шаг обязателен. До него сервер перезапускается по кругу с ошибкой «Segmentation fault», это ожидаемо.
 
@@ -421,6 +461,8 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
 - 💬 Сообщения в чате: [`config/plugins/chat_messages.as.template`](config/plugins/chat_messages.as.template), по одному раз в 2 минуты.
 - 🎛️ Настройки игры: [`config/zpsserver.cfg.template`](config/zpsserver.cfg.template).
 
+<p align="center"><img src="docs/chat-and-votes.png" alt="Шесть сообщений в чате, по одному раз в 2 минуты, и команды голосований rtv, nominate и nominatelist" width="100%"></p>
+
 Правьте эти файлы, а не копии в `data/`, затем запустите `sudo ./setup.sh --finish`.
 
 <a id="ru-bots"></a>
@@ -436,6 +478,8 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
 | 🗺️ [`bots/navmesh/`](bots/navmesh) | Готовые навмеши для 25 карт из 27 |
 | 🧠 [`bots/configs/navbot/`](bots/configs/navbot) | 20 «обычных» профилей: медленнее целятся, реакция 0,3–0,45 с, разный слух и характер |
 | 🎛️ [`bots/cfg/`](bots/cfg) | Настройки вспомогательных плагинов |
+
+<p align="center"><img src="docs/maps.png" alt="27 карт цикла: у 25 есть навмеш для ботов, у zpo_aquatica и zpo_frozenheart его нет" width="100%"></p>
 
 Полезно знать:
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="20" viewBox="0 0 79 20" role="img" aria-label="27 maps in the cycle, 25 with nav meshes">
+  <title>27 maps in the cycle, 25 with nav meshes</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="57" height="20" fill="#2f6f4f"/>
+  <path d="M4.5 6 L9 4.5 L13 6 L17.5 4.5 V14 L13 15.5 L9 14 L4.5 15.5 Z M9 4.5 V14 M13 6 V15.5" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="50.5" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="43" lengthAdjust="spacingAndGlyphs">27 maps</text>
+</svg>
