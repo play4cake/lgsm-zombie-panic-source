@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="806" viewBox="0 0 1280 806">
+  <!-- How it works: steps from setup.sh, bots/install-bots.sh, compose.yaml and .env.example -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1a1538"/><stop offset="1" stop-color="#241d4d"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#211a47"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30276a"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2159"/><stop offset="1" stop-color="#231b4a"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a6e35f"/><stop offset="1" stop-color="#4d8a35"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.12"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    <marker id="m5ee6a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker>
+    <marker id="m7cc4ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker>
+    <marker id="ma6e35f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#a6e35f"/></marker>
+    <marker id="mc49bff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#c49bff"/></marker>
+    <marker id="mffb84d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffb84d"/></marker>
+    
+  </defs>
+  <rect width="1280" height="806" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="806" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" fill="#ffffff" font-weight="bold">How the Zombie Panic! Source server is put together</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#a99be0">setup.sh runs twice: before the first start and after the download · names and ports are the defaults</text>
+<rect x="30" y="104" width="280" height="330" rx="13" fill="url(#card)" stroke="#4aa8ff" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="48" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">📦</tspan></text>
+<text x="82" y="136" font-size="17" fill="#ffffff" font-weight="bold">This repo</text>
+<text x="82" y="155" font-size="12" fill="#a99be0">you edit only these files</text>
+<rect x="44" y="170" width="252" height="68" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="66" cy="204.0" r="15" fill="#7cc4ff" fill-opacity="0.2"/>
+<text x="66" y="210.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">⚙️</tspan></text>
+<text x="90" y="191.0" font-size="14.5" fill="#ffffff" font-weight="bold">.env</text>
+<text x="90" y="209.0" font-size="12.5" fill="#c8bdf2">MODE, name, passwords,</text>
+<text x="90" y="227.0" font-size="12.5" fill="#c8bdf2">GSLT, slots, bots, port</text>
+<rect x="44" y="247" width="252" height="68" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="66" cy="281.0" r="15" fill="#ffe08a" fill-opacity="0.2"/>
+<text x="66" y="287.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🗺️</tspan></text>
+<text x="90" y="268.0" font-size="14.5" fill="#ffffff" font-weight="bold">config/</text>
+<text x="90" y="286.0" font-size="12.5" fill="#c8bdf2">map cycle, votes, chat,</text>
+<text x="90" y="304.0" font-size="12.5" fill="#c8bdf2">game settings</text>
+<rect x="44" y="324" width="252" height="68" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="66" cy="358.0" r="15" fill="#c49bff" fill-opacity="0.2"/>
+<text x="66" y="364.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🤖</tspan></text>
+<text x="90" y="345.0" font-size="14.5" fill="#ffffff" font-weight="bold">bots/</text>
+<text x="90" y="363.0" font-size="12.5" fill="#c8bdf2">25 nav meshes, profiles,</text>
+<text x="90" y="381.0" font-size="12.5" fill="#c8bdf2">plugins, settings</text>
+<rect x="352" y="104" width="280" height="154" rx="13" fill="url(#card)" stroke="#ffb84d" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="370" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🛠️</tspan></text>
+<text x="404" y="136" font-size="17" fill="#ffffff" font-weight="bold">1. setup.sh</text>
+<text x="404" y="155" font-size="12" fill="#a99be0">before the first start</text>
+<rect x="366" y="170" width="252" height="68" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="388" cy="204.0" r="15" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="388" y="210.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">📝</tspan></text>
+<text x="412" y="191.0" font-size="14.5" fill="#ffffff" font-weight="bold">Checks .env, writes</text>
+<text x="412" y="209.0" font-size="11.5" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">zpsserver.cfg</text>
+<text x="412" y="227.0" font-size="12.5" fill="#c8bdf2">of LinuxGSM, mode 600</text>
+<rect x="352" y="300" width="280" height="134" rx="13" fill="url(#card)" stroke="#7cc4ff" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="370" y="334" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🐳</tspan></text>
+<text x="404" y="332" font-size="17" fill="#ffffff" font-weight="bold">2. Start</text>
+<text x="404" y="351" font-size="12" fill="#a99be0">docker compose up -d</text>
+<text x="372" y="378" font-size="12" fill="#c8bdf2">The game is downloaded, about 7.4 GB.</text>
+<text x="372" y="397" font-size="12" fill="#c8bdf2">Until step 3 it restarts in a loop</text>
+<text x="372" y="416" font-size="12" fill="#c8bdf2">with "Segmentation fault": expected.</text>
+<path d="M310 190 H350" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#m7cc4ff)"/>
+<path d="M492 258 V298" fill="none" stroke="#ffb84d" stroke-width="2.4" marker-end="url(#mffb84d)"/>
+<rect x="674" y="104" width="320" height="330" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="692" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🏁</tspan></text>
+<text x="726" y="136" font-size="17" fill="#ffffff" font-weight="bold">3. setup.sh --finish</text>
+<text x="726" y="155" font-size="12" fill="#a99be0">waits for the download, up to 60 min</text>
+<rect x="688" y="170" width="292" height="50" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="710" cy="195.0" r="15" fill="#7cc4ff" fill-opacity="0.2"/>
+<text x="710" y="201.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">📚</tspan></text>
+<text x="734" y="191.0" font-size="14.5" fill="#ffffff" font-weight="bold">32-bit libraries</text>
+<text x="734" y="209.0" font-size="12.5" fill="#c8bdf2">the game crashes without them</text>
+<rect x="688" y="229" width="292" height="50" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="710" cy="254.0" r="15" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="710" y="260.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🎛️</tspan></text>
+<text x="734" y="250.0" font-size="14.5" fill="#ffffff" font-weight="bold">Our game files</text>
+<text x="734" y="268.0" font-size="12.5" fill="#c8bdf2">config, maps, chat, votes</text>
+<rect x="688" y="288" width="292" height="68" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="710" cy="322.0" r="15" fill="#5ee6a0" fill-opacity="0.2"/>
+<text x="710" y="328.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🔀</tspan></text>
+<text x="734" y="309.0" font-size="14.5" fill="#ffffff" font-weight="bold">What MODE says</text>
+<text x="734" y="327.0" font-size="12.5" fill="#c8bdf2">vanilla: fixes the Custom label</text>
+<text x="734" y="345.0" font-size="12.5" fill="#c8bdf2">bots: SourceMod + NavBot</text>
+<rect x="688" y="365" width="292" height="32" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="710" cy="381.0" r="15" fill="#c49bff" fill-opacity="0.2"/>
+<text x="710" y="387.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🔄</tspan></text>
+<text x="734" y="386.0" font-size="14.5" fill="#ffffff" font-weight="bold">Restarts the server</text>
+<path d="M632 366 H672" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#m7cc4ff)"/>
+<rect x="1036" y="104" width="214" height="154" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="1054" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">👥</tspan></text>
+<text x="1088" y="136" font-size="17" fill="#ffffff" font-weight="bold">Players</text>
+<text x="1056" y="166" font-size="12" fill="#c8bdf2">16 slots, 45 min per map</text>
+<text x="1056" y="190" font-size="12" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">27015/udp</text>
+<text x="1056" y="214" font-size="12" fill="#c8bdf2">browser or connect</text>
+<text x="1056" y="233" font-size="11.5" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">your.server.ip:27015</text>
+<rect x="1036" y="276" width="214" height="158" rx="13" fill="url(#card)" stroke="#ff6f7d" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="1054" y="310" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🩺</tspan></text>
+<text x="1088" y="308" font-size="17" fill="#ffffff" font-weight="bold">Health check</text>
+<text x="1056" y="336" font-size="11.5" fill="#c8bdf2">every 90 s: the same process</text>
+<text x="1056" y="355" font-size="11.5" fill="#c8bdf2">is alive for 60+ seconds,</text>
+<text x="1056" y="374" font-size="11.5" fill="#c8bdf2">so a crash loop is noticed</text>
+<text x="1056" y="404" font-size="11.5" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">pgrep srcds_linux</text>
+<path d="M994 180 H1034" fill="none" stroke="#5ee6a0" stroke-width="2.4" marker-end="url(#m5ee6a0)"/>
+<rect x="30" y="476" width="600" height="196" rx="13" fill="url(#card)" stroke="#a6e35f" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="48" y="510" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🏆</tspan></text>
+<text x="82" y="508" font-size="17" fill="#ffffff" font-weight="bold">MODE="vanilla"</text>
+<text x="82" y="527" font-size="12" fill="#a99be0">people only · Steam achievements work</text>
+<text x="54" y="556" font-size="13" fill="#f1eeff"><tspan fill="#a6e35f">•</tspan>  no addons, only the scripts of the game and two small ones of ours</text>
+<text x="54" y="581" font-size="13" fill="#f1eeff"><tspan fill="#a6e35f">•</tspan>  the false "Custom" label is removed: one byte in the build it knows</text>
+<text x="54" y="606" font-size="13" fill="#f1eeff"><tspan fill="#a6e35f">•</tspan>  first map zpo_frozenheart</text>
+<text x="54" y="631" font-size="13" fill="#f1eeff"><tspan fill="#a6e35f">•</tspan>  check any time: sudo tools/check-vanilla.sh</text>
+<rect x="650" y="476" width="600" height="196" rx="13" fill="url(#card)" stroke="#c49bff" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="668" y="510" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🤖</tspan></text>
+<text x="702" y="508" font-size="17" fill="#ffffff" font-weight="bold">MODE="bots"</text>
+<text x="702" y="527" font-size="12" fill="#a99be0">bots fill the server · no achievements</text>
+<text x="674" y="556" font-size="13" fill="#f1eeff"><tspan fill="#c49bff">•</tspan>  Metamod, SourceMod 1.12, NavBot 0.1.3-pr1 and helper plugins</text>
+<text x="674" y="581" font-size="13" fill="#f1eeff"><tspan fill="#c49bff">•</tspan>  everything is downloaded from the authors at fixed versions</text>
+<text x="674" y="606" font-size="13" fill="#f1eeff"><tspan fill="#c49bff">•</tspan>  zps_autobots keeps one slot free for people</text>
+<text x="674" y="631" font-size="13" fill="#f1eeff"><tspan fill="#c49bff">•</tspan>  first map zpo_keretti</text>
+<path d="M834 434 V455 H330 V474" fill="none" stroke="#a6e35f" stroke-width="2.4" marker-end="url(#ma6e35f)"/>
+<path d="M834 455 H950 V474" fill="none" stroke="#c49bff" stroke-width="2.4" marker-end="url(#mc49bff)"/>
+<rect x="30" y="694" width="1220" height="84" rx="11" fill="#171233" stroke="#5ee6a0" stroke-opacity="0.6"/>
+<text x="50" y="722" font-size="14" fill="#ffffff" font-weight="bold"><tspan font-family="Noto Color Emoji, sans-serif">📁</tspan> DATA_DIR on the host = /data in the container</text>
+<text x="50" y="745" font-size="11.5" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">config-lgsm/zpsserver/</text>
+<text x="216" y="745" font-size="12" fill="#c8bdf2">LinuxGSM config</text>
+<text x="440" y="745" font-size="11.5" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">serverfiles/zps/</text>
+<text x="564" y="745" font-size="12" fill="#c8bdf2">the game: cfg/, mapcycle.txt, addons/ (bots only)</text>
+<text x="960" y="745" font-size="11.5" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">log/</text>
+<text x="1000" y="745" font-size="12" fill="#c8bdf2">console logs</text>
+<text x="50" y="766" font-size="12" fill="#a99be0">Your changes go to config/ and bots/ of the repo: setup.sh --finish copies them over the files in DATA_DIR.</text>
+  </g>
+</svg>

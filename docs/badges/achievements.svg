@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="177" height="20" viewBox="0 0 177 20" role="img" aria-label="Steam achievements work in vanilla mode">
+  <title>Steam achievements work in vanilla mode</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="155" height="20" fill="#4d8a35"/>
+  <path d="M11 3.8 L12.9 7.9 L17.4 8.4 L14 11.4 L15 15.8 L11 13.5 L7 15.8 L8 11.4 L4.6 8.4 L9.1 7.9 Z" fill="#ffffff"/>
+  <text x="99.5" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="141" lengthAdjust="spacingAndGlyphs">achievements in vanilla</text>
+</svg>
