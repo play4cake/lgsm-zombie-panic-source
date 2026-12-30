@@ -3,12 +3,14 @@
 <p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/game-Zombie_Panic!_Source-5f9e3a" alt="Zombie Panic! Source">
-  <img src="https://img.shields.io/badge/LinuxGSM-zpsserver-2f6f4f" alt="LinuxGSM">
-  <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker">
-  <img src="https://img.shields.io/badge/Podman-Quadlet-892CA0?logo=podman&logoColor=white" alt="Podman">
-  <img src="https://img.shields.io/badge/mode-vanilla_or_bots-9bd15b" alt="Vanilla or bots">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
+  <a href="https://github.com/play4cake/lgsm-zombie-panic-source/releases"><img src="https://img.shields.io/github/v/release/play4cake/lgsm-zombie-panic-source?style=flat-square&amp;color=7cc4ff&amp;labelColor=231b4a" alt="Release"></a>
+  <a href="https://github.com/play4cake/lgsm-zombie-panic-source/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/play4cake/lgsm-zombie-panic-source/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=231b4a" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/lgsm-zombie-panic-source?style=flat-square&amp;color=a99be0&amp;labelColor=231b4a" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/game-Zombie_Panic!_Source-5f9e3a?style=flat-square&amp;labelColor=231b4a" alt="Zombie Panic! Source">
+  <img src="https://img.shields.io/badge/LinuxGSM-zpsserver-2f6f4f?style=flat-square&amp;labelColor=231b4a" alt="LinuxGSM">
+  <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&amp;logoColor=white&amp;style=flat-square&amp;labelColor=231b4a" alt="Docker">
+  <img src="https://img.shields.io/badge/Podman-Quadlet-892CA0?logo=podman&amp;logoColor=white&amp;style=flat-square&amp;labelColor=231b4a" alt="Podman">
+  <img src="https://img.shields.io/badge/mode-vanilla_or_bots-9bd15b?style=flat-square&amp;labelColor=231b4a" alt="Vanilla or bots">
 </p>
 
 <p align="center">
