@@ -1,39 +1,54 @@
 #!/usr/bin/env bash
-# Installs the bot stack into a ZPS server: Metamod:Source, SourceMod, NavBot and helper plugins.
-# Everything is downloaded from the authors at fixed versions. This repo only adds our own
-# plugins, settings and nav meshes. setup.sh --finish runs this script for MODE="bots".
+# EN: Installs the bot stack into a ZPS server: Metamod:Source, SourceMod, NavBot and helper plugins.
+#   Everything is downloaded from the authors at fixed versions. This repo only adds our own
+#   plugins, settings and nav meshes. setup.sh --finish runs this script for MODE="bots".
 #
-# Usage:  bots/install-bots.sh <path to serverfiles/zps>
-# Settings from the environment: BOT_COUNT (16), BOT_FREE_SLOTS (1), BOT_SKILL (1)
+#   Usage:  bots/install-bots.sh <path to serverfiles/zps>
+#   Settings from the environment: BOT_COUNT (16), BOT_FREE_SLOTS (1), BOT_SKILL (1)
 #
-# Safe to run again. The downloads are skipped if the same versions are already there.
-# SourceMod's own configs (admins, databases...) are kept. Everything from bots/ is copied again
-# on every run, so edit the files in bots/, not the copies in the game folder.
+#   Safe to run again. The downloads are skipped if the same versions are already there.
+#   SourceMod's own configs (admins, databases...) are kept. Everything from bots/ is copied again
+#   on every run, so edit the files in bots/, not the copies in the game folder.
+# RU: Ставит на сервер ZPS всё для ботов: Metamod:Source, SourceMod, NavBot и вспомогательные плагины.
+#   Всё скачивается у авторов, версии закреплены. Этот репозиторий добавляет только наши
+#   плагины, настройки и навмеши. Скрипт запускает setup.sh --finish при MODE="bots".
+#
+#   Запуск:  bots/install-bots.sh <путь к serverfiles/zps>
+#   Настройки из окружения: BOT_COUNT (16), BOT_FREE_SLOTS (1), BOT_SKILL (1)
+#
+#   Можно запускать повторно. Если те же версии уже стоят, скачивание пропускается.
+#   Собственные конфиги SourceMod (админы, базы данных...) сохраняются. Всё из bots/ копируется заново
+#   при каждом запуске, поэтому правьте файлы в bots/, а не копии в папке игры.
 set -euo pipefail
 HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 Z="${1:?usage: bots/install-bots.sh <path to serverfiles/zps>}"
 BOT_COUNT="${BOT_COUNT:-16}"; BOT_FREE_SLOTS="${BOT_FREE_SLOTS:-1}"; BOT_SKILL="${BOT_SKILL:-1}"
 
-# --- versions (the set our own server runs) -------------------------------
+# --- versions (the set our own server runs) · версии (набор, который работает на нашем сервере) ---
 MM_URL=https://github.com/alliedmodders/metamod-source/releases/download/1.12.0.1228/mmsource-1.12.0-git1228-linux.tar.gz
 MM_SHA=29f60bb40154fb4d9d0020ee35347c8359eeaf493dc4fdd7182873cf51f83f47
 SM_URL=https://github.com/alliedmodders/sourcemod/releases/download/1.12.0.7259/sourcemod-1.12.0-git7259-linux.tar.gz
 SM_SHA=1025717c46119c15c6e73fd9b4a190fd8da480987307d133e1281eb9a6f5c91c
 NB_URL=https://github.com/caxanga334/NavBot/releases/download/0.1.3-pr1/navbot-linux-sm-stable-0.1.3-pr1.tar.gz
 NB_SHA=3eeb32e6fbb23a255e68c3b91b3babe679cb0f6fc31f38a6829c904ee291e409
-# These two have no releases, so they are pinned to a commit
-NBP_COMMIT=eff56498dc06656b3731f0bc5b5ada7c3c52e03c   # caxanga334/navbot-plugins
-DNA_COMMIT=157ca4ce142a4f7505b17bf76074409e7a59a9bf   # DNA-styx/ZPS-Helper-Plugins
+# EN: These two have no releases, so they are pinned to a commit
+# RU: У этих двух нет релизов, поэтому они закреплены по коммиту
+NBP_COMMIT=eff56498dc06656b3731f0bc5b5ada7c3c52e03c   # caxanga334/navbot-plugins · репозиторий caxanga334/navbot-plugins
+DNA_COMMIT=157ca4ce142a4f7505b17bf76074409e7a59a9bf   # DNA-styx/ZPS-Helper-Plugins · репозиторий DNA-styx/ZPS-Helper-Plugins
 STACK="mm1228 sm7259 navbot0.1.3-pr1 ${NBP_COMMIT:0:10} ${DNA_COMMIT:0:10}"
 
-# NavBot plugins that we build from source
+# EN: NavBot plugins that we build from source
+# RU: Плагины NavBot, которые собираются из исходников
 NBP_PLUGINS="navbot_quota navbot_hearing zps_nav_blockers zps_objective_support"
-# ZPS helper plugins: on, and installed but off (move from plugins/disabled to plugins to turn on)
+# EN: ZPS helper plugins: on, and installed but off (move from plugins/disabled to plugins to turn on)
+# RU: Вспомогательные плагины ZPS: включённые и установленные, но выключенные (чтобы включить, перенесите из plugins/disabled в plugins)
 DNA_ON="sm_firstplayer_restart zps_beacon_lastbot zps_bot_panic zps_bot_volunteer_zombie
         zps_callout_suppress zps_navbot_actions zps_navbot_followme
         zps_navbot_voicedrop zps_navbot_zombie_skills"
-#   sm_navbot_vote      changes NavBot's own quota, zps_autobots would put the bots back
-#   zps_hlstatsx_helper logs players' IP addresses and chat, needed only for HLstatsX
+# EN:   sm_navbot_vote      changes NavBot's own quota, zps_autobots would put the bots back
+#     zps_hlstatsx_helper logs players' IP addresses and chat, needed only for HLstatsX
+# RU: sm_navbot_vote      меняет собственную квоту NavBot, а zps_autobots вернул бы ботов обратно
+#   zps_hlstatsx_helper записывает IP-адреса и чат игроков, нужен только для HLstatsX
 DNA_OFF="sm_navbot_vote zps_hlstatsx_helper zps_fireloopfix zps_player_id zps_restart_vote"
 
 say() { printf '  -> %s\n' "$*"; }
@@ -45,7 +60,8 @@ for c in curl tar sha256sum setpriv; do command -v "$c" >/dev/null || die "$c is
 
 SM="$Z/addons/sourcemod"
 STAMP=addons/sourcemod/.bot-stack
-# Files are written as uid 1000 (the game's user), never as root: see as_game in setup.sh
+# EN: Files are written as uid 1000 (the game's user), never as root: see as_game in setup.sh
+# RU: Файлы записываются от uid 1000 (пользователь игры), никогда от root: см. as_game в setup.sh
 as_game() {
   if [[ $EUID -eq 0 ]]; then ( cd "$Z" && exec setpriv --reuid=1000 --regid=1000 --clear-groups -- "$@" )
   else ( cd "$Z" && exec "$@" ); fi
@@ -54,12 +70,12 @@ install_tree() { tar cf - -C "$1" . | as_game tar xf - --no-same-owner --no-over
 stamp() { printf '%s\n' "$1" | as_game bash -c 'mkdir -p addons/sourcemod && cat > "$1"' _ "$STAMP"; }
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 
-get() {  # get <file> <url> [sha256]
+get() {  # get <file> <url> [sha256] · get <файл> <адрес> [sha256]
   say "download ${2##*/}"
   curl -fsSL --retry 3 -o "$W/$1" "$2"
   [[ -z "${3:-}" ]] || echo "$3  $W/$1" | sha256sum -c --quiet || die "wrong checksum: $2"
 }
-build() {  # build <source.sp> <output.smx>
+build() {  # build <source.sp> <output.smx> · build <исходник.sp> <результат.smx>
   local log="$W/build.log"
   "$W/new/addons/sourcemod/scripting/spcomp64" "$1" -i"$W/new/addons/sourcemod/scripting/include" \
     -i"$(dirname "$1")/include" -o"$2" > "$log" 2>&1 || { cat "$log" >&2; die "could not build $(basename "$1")"; }
@@ -81,7 +97,8 @@ else
   tar xzf "$W/dna.tgz" -C "$W/dna" --strip-components=1 --no-same-owner
 
   N="$W/new/addons/sourcemod"
-  # helper plugins: each one is a folder with addons/sourcemod inside
+  # EN: helper plugins: each one is a folder with addons/sourcemod inside
+  # RU: вспомогательные плагины: каждый - папка, внутри которой addons/sourcemod
   for mode in on off; do
     if [[ $mode == on ]]; then list="$DNA_ON"; out="$N/plugins"; else list="$DNA_OFF"; out="$N/plugins/disabled"; fi
     for p in $list; do
@@ -95,7 +112,8 @@ else
       done
     done
   done
-  # NavBot plugins and our own ones are built here
+  # EN: NavBot plugins and our own ones are built here
+  # RU: плагины NavBot и наши собственные собираются здесь
   cp "$W"/nbp/gamedata/*.txt "$N/gamedata/"
   [[ ! -d "$W/nbp/translations" ]] || cp -r "$W/nbp/translations/." "$N/translations/"
   for p in $NBP_PLUGINS; do build "$W/nbp/scripting/$p.sp" "$N/plugins/$p.smx"; done
@@ -103,7 +121,8 @@ else
   build "$HERE/plugins/zps_navgen.sp"   "$N/plugins/disabled/zps_navgen.smx"
 
   if [[ -d "$SM" && "$state" != installing ]]; then
-    # An upgrade: keep SourceMod's configs and the owner's choice of plugins
+    # EN: An upgrade: keep SourceMod's configs and the owner's choice of plugins
+    # RU: Обновление: сохраняем конфиги SourceMod и выбор плагинов, сделанный владельцем
     say "older install found: SourceMod configs stay"
     while IFS= read -r f; do
       [[ ! -e "$SM/configs/${f#"$N/configs/"}" ]] || rm -f "$f"
@@ -117,13 +136,15 @@ else
     done
     stamp upgrading
   else
-    stamp installing   # if this run is interrupted, the next one copies everything again
+    # EN: if this run is interrupted, the next one copies everything again
+    # RU: если этот запуск прервётся, следующий скопирует всё заново
+    stamp installing
   fi
   install_tree "$W/new"
   stamp "$STACK"
 fi
 
-# --- our settings, every run ----------------------------------------------
+# --- our settings, every run · наши настройки, при каждом запуске ---------
 say "bot settings and nav meshes"
 O="$W/ours"
 mkdir -p "$O/addons/sourcemod/configs" "$O/addons/sourcemod/data/navbot/zps" "$O/cfg/sourcemod"
@@ -136,7 +157,8 @@ sm_autobots_count "$BOT_COUNT"
 sm_autobots_delay "10.0"
 sm_autobots_free_slots "$BOT_FREE_SLOTS"
 CFG
-# two lines of ours at the end of sourcemod.cfg
+# EN: two lines of ours at the end of sourcemod.cfg
+# RU: две наши строки в конце sourcemod.cfg
 as_game sed '/^\/\/ lgsm-zps-bots begin/,/^\/\/ lgsm-zps-bots end/d' cfg/sourcemod/sourcemod.cfg > "$O/cfg/sourcemod/sourcemod.cfg"
 cat >> "$O/cfg/sourcemod/sourcemod.cfg" <<CFG
 // lgsm-zps-bots begin (written by setup.sh --finish)

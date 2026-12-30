@@ -1,21 +1,28 @@
-# Zombie Panic! Source dedicated server (LinuxGSM) for Docker.
-# Settings come from .env (docker compose reads it automatically).
-# First run:  sudo ./setup.sh && docker compose up -d && sudo ./setup.sh --finish
+# EN: Zombie Panic! Source dedicated server (LinuxGSM) for Docker.
+#   Settings come from .env (docker compose reads it automatically).
+#   First run:  sudo ./setup.sh && docker compose up -d && sudo ./setup.sh --finish
+# RU: Выделенный сервер Zombie Panic! Source (LinuxGSM) для Docker.
+#   Настройки берутся из .env (docker compose читает его сам).
+#   Первый запуск:  sudo ./setup.sh && docker compose up -d && sudo ./setup.sh --finish
 
 services:
   zps:
     image: ${IMAGE:?run "cp .env.example .env" first}
     container_name: ${CONTAINER_NAME:-lgsm-zps}
     restart: unless-stopped
-    # No core dumps: a crash loop would fill the disk
+    # EN: No core dumps: a crash loop would fill the disk
+    # RU: Без дампов памяти (core dump): при падениях по кругу они заполнили бы диск
     ulimits:
       core: 0
-    # Same as on our own servers. The default seccomp profile was not tested with this game
+    # EN: Same as on our own servers. The default seccomp profile was not tested with this game
+    # RU: Так же, как на наших серверах. Стандартный профиль seccomp с этой игрой не проверялся
     security_opt:
       - seccomp=unconfined
     ports:
-      # Game and server browser. The same port inside and outside: the server reports it to Steam.
-      # RCON (TCP on the same port) is not published on purpose.
+      # EN: Game and server browser. The same port inside and outside: the server reports it to Steam.
+      #   RCON (TCP on the same port) is not published on purpose.
+      # RU: Игра и список серверов. Порт внутри и снаружи один и тот же: сервер сообщает его в Steam.
+      #   RCON (TCP на том же порту) не опубликован намеренно.
       - "${PORT:-27015}:${PORT:-27015}/udp"
     volumes:
       - ${DATA_DIR:-./data}:/data
@@ -26,11 +33,14 @@ services:
         max-size: "2m"
         max-file: "5"
     healthcheck:
-      # srcds_run restarts a crashed srcds_linux every 10 seconds, so "the process exists" is not enough:
-      # healthy = the same process has been alive for 60+ seconds and is not a zombie.
+      # EN: srcds_run restarts a crashed srcds_linux every 10 seconds, so "the process exists" is not enough:
+      #   healthy = the same process has been alive for 60+ seconds and is not a zombie.
+      # RU: srcds_run перезапускает упавший srcds_linux каждые 10 секунд, поэтому «процесс есть» недостаточно:
+      #   healthy = один и тот же процесс живёт 60 секунд и дольше и это не зомби.
       test: ["CMD-SHELL", "p=$$(pgrep -xo srcds_linux) && [ $$(ps -o etimes= -p $$p) -ge 60 ] && ps -o stat= -p $$p | grep -qv Z"]
       interval: 90s
       timeout: 10s
-      # the first start downloads the game (about 7.4 GB)
+      # EN: the first start downloads the game (about 7.4 GB)
+      # RU: при первом запуске скачивается игра (около 7,4 ГБ)
       start_period: 30m
       retries: 4

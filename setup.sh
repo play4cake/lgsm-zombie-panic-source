@@ -1,16 +1,28 @@
 #!/usr/bin/env bash
-# Prepares everything the Zombie Panic! Source container needs. Two steps, because LinuxGSM
-# downloads the game only into an empty folder:
-#   1. before the first start: LinuxGSM config from .env (and the Podman unit)
-#   2. after the download (--finish): libraries, game config, maps, plugins, bots
+# EN: Prepares everything the Zombie Panic! Source container needs. Two steps, because LinuxGSM
+#   downloads the game only into an empty folder:
+#     1. before the first start: LinuxGSM config from .env (and the Podman unit)
+#     2. after the download (--finish): libraries, game config, maps, plugins, bots
 #
-# Usage:
-#   sudo ./setup.sh             # step 1, then:  docker compose up -d
-#   sudo ./setup.sh --podman    # step 1 + install the Quadlet unit, then:  systemctl start lgsm-zps
-#   sudo ./setup.sh --finish    # step 2: waits for the download, then restarts the server
-#   ./setup.sh --dry-run        # show what step 1 would write, change nothing
+#   Usage:
+#     sudo ./setup.sh             # step 1, then:  docker compose up -d
+#     sudo ./setup.sh --podman    # step 1 + install the Quadlet unit, then:  systemctl start lgsm-zps
+#     sudo ./setup.sh --finish    # step 2: waits for the download, then restarts the server
+#     ./setup.sh --dry-run        # show what step 1 would write, change nothing
 #
-# Changed .env? Run step 1 and then --finish again.
+#   Changed .env? Run step 1 and then --finish again.
+# RU: Готовит всё, что нужно контейнеру Zombie Panic! Source. Шагов два, потому что LinuxGSM
+#   скачивает игру только в пустую папку:
+#     1. до первого запуска: конфиг LinuxGSM из .env (и юнит Podman)
+#     2. после скачивания (--finish): библиотеки, конфиг игры, карты, плагины, боты
+#
+#   Запуск:
+#     sudo ./setup.sh             # шаг 1, затем:  docker compose up -d
+#     sudo ./setup.sh --podman    # шаг 1 + установить юнит Quadlet, затем:  systemctl start lgsm-zps
+#     sudo ./setup.sh --finish    # шаг 2: ждёт скачивания, затем перезапускает сервер
+#     ./setup.sh --dry-run        # показать, что записал бы шаг 1, ничего не менять
+#
+#   Изменили .env? Снова выполните шаг 1, а затем --finish.
 set -euo pipefail
 HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 cd "$HERE"
@@ -21,7 +33,10 @@ for arg in "$@"; do
     --dry-run) DRY_RUN=1 ;;
     --podman)  PODMAN=1 ;;
     --finish)  FINISH=1 ;;
-    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help)
+      case ${LC_ALL:-${LC_MESSAGES:-${LANG:-}}} in ru*) l=RU ;; *) l=EN ;; esac
+      awk -v l="$l:" 'NR > 1 && !/^#/ {exit} /^# (EN|RU): / {on = $2 == l; sub(/(EN|RU): /, "")} on {sub(/^# ?/, ""); print}' "$0"
+      exit 0 ;;
     *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
@@ -32,7 +47,7 @@ die()  { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
 (( ! (DRY_RUN && FINISH) )) || die "--dry-run works only for step 1"
 (( DRY_RUN )) || [[ $EUID -eq 0 ]] || die "run it with sudo (game files belong to uid 1000)"
 
-# --- settings -------------------------------------------------------------
+# --- settings · настройки -------------------------------------------------
 ENV_FILE=.env
 if [[ ! -f .env ]]; then
   if (( DRY_RUN )); then ENV_FILE=.env.example
@@ -42,12 +57,13 @@ if [[ ! -f .env ]]; then
     say "Created .env from .env.example - fill it in, then run setup.sh again"; exit 0
   fi
 fi
-(( DRY_RUN )) || chmod 600 .env   # it has the token and passwords
+(( DRY_RUN )) || chmod 600 .env   # it has the token and passwords · там токен и пароли
 
 VARS="MODE SERVER_NAME SERVER_PASSWORD GSLT RCON_PASSWORD MAX_PLAYERS TIME_LIMIT DEFAULT_MAP BOT_COUNT
       BOT_FREE_SLOTS BOT_SKILL PORT CLIENT_PORT TV_PORT LOG_DAYS DATA_DIR CONTAINER_NAME IMAGE"
 for v in $VARS; do printf -v "$v" '%s' ''; done
-# .env is read as plain text, nothing in it is executed
+# EN: .env is read as plain text, nothing in it is executed
+# RU: .env читается как простой текст, ничего из него не выполняется
 n=0
 while IFS= read -r line || [[ -n "$line" ]]; do
   n=$((n + 1)); line="${line%$'\r'}"
@@ -81,7 +97,8 @@ else
   [[ "$GSLT" =~ ^[A-Fa-f0-9]{32}$ ]] || die "GSLT must be 32 characters, 0-9 and A-F (the token, not its memo)"
 fi
 
-# The data folder changes its owner to uid 1000, so be strict about what it can be
+# EN: The data folder changes its owner to uid 1000, so be strict about what it can be
+# RU: У папки данных владельцем становится uid 1000, поэтому строго проверяем, что это за папка
 [[ "$DATA_DIR" =~ ^(/|\./|\.\./)[A-Za-z0-9._/-]+$ ]] || die "DATA_DIR must start with / or ./ and have only letters, digits, . _ - /"
 DATA_DIR="$(realpath -m -- "$DATA_DIR")"
 [[ "$DATA_DIR" =~ ^/[^/]+/.+ ]] || die "DATA_DIR=$DATA_DIR is a top-level folder. Use a separate one, for example /opt/zps"
@@ -93,18 +110,22 @@ if [[ -d "$DATA_DIR" && -n "$(ls -A "$DATA_DIR")" && ! -d "$DATA_DIR/config-lgsm
   die "$DATA_DIR is not empty and is not a LinuxGSM data folder. Use an empty one"
 fi
 
-# --- helpers --------------------------------------------------------------
-render() {  # render <template>  -> stdout, replaces @VAR@
+# --- helpers · вспомогательное ------------------------------------
+render() {  # render <template>  -> stdout, replaces @VAR@ · render <шаблон>  -> stdout, заменяет @VAR@
   local line v
   while IFS= read -r line || [[ -n "$line" ]]; do
     for v in $VARS; do line="${line//"@$v@"/"${!v}"}"; done
     printf '%s\n' "$line"
   done < "$1"
 }
-# Runs a command inside the data folder as uid 1000 ("linuxgsm" in the image). The game can write
-# there, so root must not: a symlink left by a hacked server could point to a host file.
+# EN: Runs a command inside the data folder as uid 1000 ("linuxgsm" in the image). The game can write
+#   there, so root must not: a symlink left by a hacked server could point to a host file.
+# RU: Выполняет команду в папке данных от uid 1000 ("linuxgsm" в образе). Игра может туда писать,
+#   поэтому root писать не должен: ссылка от взломанного сервера может вести на файл хоста.
 as_game() { ( cd "$DATA_DIR" && exec setpriv --reuid=1000 --regid=1000 --clear-groups -- "$@" ); }
-put() {  # put <path inside the data folder> <mode>  (content from stdin)
+# EN: put <path inside the data folder> <mode>  (content from stdin)
+# RU: put <путь внутри папки данных> <режим>  (содержимое из stdin)
+put() {
   if (( DRY_RUN )); then
     echo "----- $DATA_DIR/$1 ($2)"; sed -E 's/^(gslt=").+"/\1(hidden)"/'; echo "-----"; return
   fi
@@ -115,7 +136,7 @@ put() {  # put <path inside the data folder> <mode>  (content from stdin)
 command -v setpriv >/dev/null || die "setpriv is not installed (package util-linux)"
 UNIT="/etc/containers/systemd/$CONTAINER_NAME.container"
 
-# --- step 1: LinuxGSM config ----------------------------------------------
+# --- step 1: LinuxGSM config · шаг 1: конфиг LinuxGSM ---------------------
 if (( ! FINISH )); then
   (( DRY_RUN )) || { mkdir -p "$DATA_DIR"; chown 1000:1000 "$DATA_DIR"; }
   say "LinuxGSM config -> $DATA_DIR/config-lgsm/zpsserver/zpsserver.cfg"
@@ -146,7 +167,7 @@ NEXT
   exit 0
 fi
 
-# --- step 2: after the game is installed ----------------------------------
+# --- step 2: after the game is installed · шаг 2: после установки игры ----
 ENGINE=""
 running() { command -v "$1" >/dev/null && [[ "$("$1" inspect -f '{{.State.Running}}' "$CONTAINER_NAME" 2>/dev/null)" == true ]]; }
 if [[ -f "$UNIT" ]] && running podman; then ENGINE=podman
@@ -168,7 +189,9 @@ fi
 
 say "Game config, map list, chat and vote plugins"
 render config/zpsserver.cfg.template | put "$Z/cfg/zpsserver.cfg" 0600
-tr -d '\r' < config/mapcycle.txt | sed 's/$/\r/' | put "$Z/mapcycle.txt" 0644     # the game keeps it with CRLF
+# EN: the game keeps it with CRLF
+# RU: игра хранит этот файл с CRLF
+tr -d '\r' < config/mapcycle.txt | sed 's/$/\r/' | put "$Z/mapcycle.txt" 0644
 put "$Z/default_plugins.json" 0644 < config/default_plugins.json
 put "$Z/data/custom/rockthevote.json" 0644 < config/rockthevote.json
 put "$Z/data/scripts/plugins/fix_custom_flag.as" 0644 < config/plugins/fix_custom_flag.as

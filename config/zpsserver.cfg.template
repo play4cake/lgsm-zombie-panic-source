@@ -1,4 +1,5 @@
-// Rendered by setup.sh from .env. Edit .env or config/zpsserver.cfg.template, not the copy in data/.
+// EN: Rendered by setup.sh from .env. Edit .env or config/zpsserver.cfg.template, not the copy in data/.
+// RU: Создаёт setup.sh из .env. Правьте .env или config/zpsserver.cfg.template, а не копию в data/.
 
 // ****************************************************************************
 // Zombie Panic! Source
@@ -138,14 +139,16 @@ sv_logfile 1
 sv_log_onefile 0
 
 
-// ............................... Our extras ............................... //
+// ............................... Our extras · Наши добавки ............................... //
 
-// AFK kick: 0 = off
+// AFK kick: 0 = off · кик за бездействие: 0 = выключен
 sv_zps_afk_time 0
 sv_zps_afk_time_lobby 0
 
-// Network: stock 66 tick. Clients may use all 66 updates per second, no upper rate limit.
-// The minimums are soft, so a slow connection or a VPN does not get kicked.
+// EN: Network: stock 66 tick. Clients may use all 66 updates per second, no upper rate limit.
+//   The minimums are soft, so a slow connection or a VPN does not get kicked.
+// RU: Сеть: обычный тикрейт 66. Клиенты могут получать все 66 обновлений в секунду, верхнего предела rate нет.
+//   Минимумы мягкие, поэтому медленную связь или VPN не выкидывает.
 sv_minrate 30000
 sv_maxrate 0
 sv_minupdaterate 33
