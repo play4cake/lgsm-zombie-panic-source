@@ -109,11 +109,16 @@ Want both? Clone the repo twice and give the second copy its own `PORT`, `CONTAI
 git clone https://github.com/play4cake/lgsm-zombie-panic-source.git zps
 cd zps
 cp .env.example .env
-nano .env                      # mode, server name, GSLT. Keep the quotes
-sudo ./setup.sh                # writes the LinuxGSM config
-docker compose up -d           # downloads the game, about 7.4 GB
-sudo ./setup.sh --finish       # waits for the download, sets up the game, restarts
+nano .env
+sudo ./setup.sh
+docker compose up -d
+sudo ./setup.sh --finish
 ```
+
+- In `.env` set the mode, the server name and the GSLT. Keep the quotes.
+- `setup.sh` writes the LinuxGSM config.
+- `docker compose up -d` starts the container, and it downloads the game, about 7.4 GB.
+- `setup.sh --finish` waits for the download, sets up the game and restarts the server.
 
 <p align="center"><img src="docs/terminal-setup.svg" alt="Animated terminal: setup.sh, docker compose up, setup.sh --finish and check-vanilla.sh with the result vanilla" width="100%"></p>
 
@@ -128,11 +133,14 @@ Docker with SELinux turned on: add `:Z` to the end of the `volumes` line in `com
 
 ```bash
 cp .env.example .env
-nano .env                      # set DATA_DIR to an absolute path, for example /opt/zps
-sudo ./setup.sh --podman       # also installs /etc/containers/systemd/lgsm-zps.container
+nano .env
+sudo ./setup.sh --podman
 sudo systemctl start lgsm-zps
 sudo ./setup.sh --finish
 ```
+
+- In `.env` set the mode, the server name and the GSLT. For `DATA_DIR` an absolute path is best, for example `/opt/zps`.
+- `setup.sh --podman` also installs `/etc/containers/systemd/lgsm-zps.container`.
 
 The server starts again after a reboot on its own. Logs: `journalctl -u lgsm-zps -f`
 
@@ -141,11 +149,11 @@ The server starts again after a reboot on its own. Logs: `journalctl -u lgsm-zps
 
 `podman compose up -d` works with the same `compose.yaml` (Podman needs `podman-compose` or the Docker compose plugin for that).
 
-No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are, and the first line loads `.env` into your shell:
+No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are:
 
 ```bash
-sudo ./setup.sh                # writes the LinuxGSM config, as above
-set -a; . ./.env; set +a      # the same .env as for compose
+sudo ./setup.sh
+set -a; . ./.env; set +a
 docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
   --ulimit core=0 --security-opt seccomp=unconfined \
   -p "${PORT:-27015}:${PORT:-27015}/udp" \
@@ -156,10 +164,13 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
   "$IMAGE"
 ```
 
+- `setup.sh` writes the LinuxGSM config, as above.
+- `set -a; . ./.env; set +a` loads the same `.env` that compose uses into your shell.
+
 Then `sudo ./setup.sh --finish`, as above: it finds the container by its name, with or without compose.
 
 - 🦭 **Podman:** the same command with `sudo podman run`. On SELinux systems (Fedora, RHEL, Rocky) write `/data:Z` instead of `/data`. After a reboot a `podman run` container starts again only with `podman-restart.service` turned on, so for a server the Quadlet unit above is better.
-- 📜 Logs: `docker logs -f lgsm-zps`. Stop and remove: `docker rm -f lgsm-zps` (the game stays in `DATA_DIR`). Update the image: `docker pull` the same image, `docker rm -f lgsm-zps` and run the command again.
+- 📜 Logs: `docker logs -f lgsm-zps`. Stop and remove: `docker rm -f lgsm-zps` (the game stays in `DATA_DIR`). Change the image: read [Updates](#en-updates) first, set the new `IMAGE` in `.env`, then `docker rm -f lgsm-zps` and run the commands above again.
 
 <a id="en-how-to-join"></a>
 ## 🔗 How to join
@@ -240,14 +251,17 @@ The game folder is `serverfiles/zps` inside `DATA_DIR`, by default `data/serverf
 **Back to vanilla:** set `MODE="vanilla"` in `.env`, then:
 
 ```bash
-docker compose stop            # Podman: sudo systemctl stop lgsm-zps
-cd data/serverfiles/zps/addons # your DATA_DIR, if you changed it
+docker compose stop
+cd data/serverfiles/zps/addons
 sudo rm -r metamod sourcemod metamod.vdf metamod_x64.vdf
 cd -
 sudo ./setup.sh
-docker compose up -d           # Podman: sudo systemctl start lgsm-zps
+docker compose up -d
 sudo ./setup.sh --finish
 ```
+
+- If you changed `DATA_DIR`, use your own path in the `cd` line.
+- With Podman, use `sudo systemctl stop lgsm-zps` instead of `docker compose stop` and `sudo systemctl start lgsm-zps` instead of `docker compose up -d`.
 
 <a id="en-updates"></a>
 ## 🔄 Updates
@@ -336,7 +350,7 @@ Third-party files: [THIRD-PARTY.md](THIRD-PARTY.md).
 | Ачивки Steam | ✅ да | ❌ нет |
 | Метка в списке серверов | `ZPS 3.3.1` | `ZPS 3.3.1 Custom` |
 | Плагины | без аддонов: скрипты самой игры и два наших маленьких | Metamod, SourceMod, NavBot, вспомогательные плагины |
-| Игроки | только люди | 15 ботов, одно место всегда свободно. Заходят люди — боты уходят |
+| Игроки | только люди | 15 ботов, одно место всегда свободно. Когда заходят люди, боты уходят |
 | Первая карта | `zpo_frozenheart` | `zpo_keretti` |
 
 В обоих режимах: 16 мест, 45 минут на карту, 27 стандартных карт, общий голосовой чат, за AFK не выкидывает.
@@ -355,7 +369,7 @@ Third-party files: [THIRD-PARTY.md](THIRD-PARTY.md).
 - 🔑 Бесплатный токен игрового сервера (GSLT), app ID **17500**: [steamcommunity.com/dev/managegameservers](https://steamcommunity.com/dev/managegameservers)
 - 🔓 Открытый UDP-порт **27015** на файрволе и проброс на роутере
 
-> 🔒 GSLT привязан к вашему аккаунту Steam. Никому его не показывайте и не кладите в git. Один токен — один сервер.
+> 🔒 GSLT привязан к вашему аккаунту Steam. Никому его не показывайте и не кладите в git. Один токен подходит для одного сервера.
 > LinuxGSM передаёт его в командной строке, поэтому другие пользователи того же сервера видят его в `ps`.
 
 <a id="ru-start-with-docker"></a>
@@ -365,11 +379,16 @@ Third-party files: [THIRD-PARTY.md](THIRD-PARTY.md).
 git clone https://github.com/play4cake/lgsm-zombie-panic-source.git zps
 cd zps
 cp .env.example .env
-nano .env                      # режим, название, GSLT. Кавычки оставьте
-sudo ./setup.sh                # создаст конфиг LinuxGSM
-docker compose up -d           # скачает игру, около 7,4 ГБ
-sudo ./setup.sh --finish       # дождётся загрузки, настроит игру и перезапустит
+nano .env
+sudo ./setup.sh
+docker compose up -d
+sudo ./setup.sh --finish
 ```
+
+- В `.env` впишите режим, название сервера и GSLT. Кавычки оставьте.
+- `setup.sh` создаёт конфиг LinuxGSM.
+- `docker compose up -d` запускает контейнер, и он скачивает игру, около 7,4 ГБ.
+- `setup.sh --finish` ждёт конца загрузки, настраивает игру и перезапускает сервер.
 
 <p align="center"><img src="docs/terminal-setup.svg" alt="Анимированный терминал: setup.sh, docker compose up, setup.sh --finish и check-vanilla.sh с результатом vanilla" width="100%"></p>
 
@@ -384,11 +403,14 @@ Docker с включённым SELinux: допишите `:Z` в конец ст
 
 ```bash
 cp .env.example .env
-nano .env                      # DATA_DIR лучше абсолютный, например /opt/zps
-sudo ./setup.sh --podman       # ещё и поставит /etc/containers/systemd/lgsm-zps.container
+nano .env
+sudo ./setup.sh --podman
 sudo systemctl start lgsm-zps
 sudo ./setup.sh --finish
 ```
+
+- В `.env` впишите режим, название сервера и GSLT. Для `DATA_DIR` лучше абсолютный путь, например `/opt/zps`.
+- `setup.sh --podman` ещё и ставит `/etc/containers/systemd/lgsm-zps.container`.
 
 После перезагрузки сервер поднимется сам. Логи: `journalctl -u lgsm-zps -f`
 
@@ -397,11 +419,11 @@ sudo ./setup.sh --finish
 
 `podman compose up -d` работает с тем же `compose.yaml` (Podman'у для этого нужен `podman-compose` или плагин Docker compose).
 
-Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть, а первая строка загружает `.env` в вашу оболочку:
+Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть:
 
 ```bash
-sudo ./setup.sh                # создаст конфиг LinuxGSM, как выше
-set -a; . ./.env; set +a      # тот же .env, что и для compose
+sudo ./setup.sh
+set -a; . ./.env; set +a
 docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
   --ulimit core=0 --security-opt seccomp=unconfined \
   -p "${PORT:-27015}:${PORT:-27015}/udp" \
@@ -412,10 +434,13 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
   "$IMAGE"
 ```
 
+- `setup.sh` создаёт конфиг LinuxGSM, как выше.
+- `set -a; . ./.env; set +a` загружает в вашу оболочку тот же `.env`, что и для compose.
+
 Потом `sudo ./setup.sh --finish`, как выше: он находит контейнер по имени, с compose и без.
 
 - 🦭 **Podman:** та же команда с `sudo podman run`. На системах с SELinux (Fedora, RHEL, Rocky) пишите `/data:Z` вместо `/data`. Контейнер из `podman run` после перезагрузки поднимется сам, только если включён `podman-restart.service`, поэтому для сервера лучше юнит Quadlet выше.
-- 📜 Логи: `docker logs -f lgsm-zps`. Остановить и удалить: `docker rm -f lgsm-zps` (игра останется в `DATA_DIR`). Обновить образ: `docker pull` того же образа, `docker rm -f lgsm-zps` и снова команда выше.
+- 📜 Логи: `docker logs -f lgsm-zps`. Остановить и удалить: `docker rm -f lgsm-zps` (игра останется в `DATA_DIR`). Сменить образ: сначала прочитайте [«Обновления»](#ru-updates), впишите новый `IMAGE` в `.env`, потом `docker rm -f lgsm-zps` и снова команды выше.
 
 <a id="ru-how-to-join"></a>
 ## 🔗 Как подключиться
@@ -457,7 +482,7 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
 ## 🗺️ Карты, голосования и чат
 
 - 🗺️ Карты: [`config/mapcycle.txt`](config/mapcycle.txt), 27 из 28 стандартных. `zpo_biotec` убрана: её скрипт включает метку «Custom» до перезапуска.
-- 🗳️ Голосования: `rtv` — сменить карту, `nominate <карта>` — предложить свою, `nominatelist` — список карт.
+- 🗳️ Голосования: игроки пишут `rtv`, чтобы сменить карту, `nominate <карта>`, чтобы предложить свою, `nominatelist`, чтобы увидеть список.
 - 💬 Сообщения в чате: [`config/plugins/chat_messages.as.template`](config/plugins/chat_messages.as.template), по одному раз в 2 минуты.
 - 🎛️ Настройки игры: [`config/zpsserver.cfg.template`](config/zpsserver.cfg.template).
 
@@ -491,19 +516,22 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-zps}" --restart unless-stopped \
 - **Навмеш для новой карты:** добавьте карту в `config/mapcycle.txt`, запустите `--finish`, перенесите `zps_navgen.smx` в `plugins` и введите в консоли сервера: `sm plugins load zps_navgen`, `sm_autobots_count 0`, `sv_hibernate_when_empty 0`, `sm_navgen_auto 1`. Когда закончит, верните плагин обратно и перезапустите сервер.
 - Админы: впишите себя в `addons/sourcemod/configs/admins_simple.ini`. `setup.sh` этот файл не трогает.
 
-Папка игры — `serverfiles/zps` внутри `DATA_DIR`, по умолчанию `data/serverfiles/zps`.
+Папка игры: `serverfiles/zps` внутри `DATA_DIR`, по умолчанию `data/serverfiles/zps`.
 
 **Вернуться на ваниль:** поставьте `MODE="vanilla"` в `.env`, затем:
 
 ```bash
-docker compose stop            # Podman: sudo systemctl stop lgsm-zps
-cd data/serverfiles/zps/addons # ваш DATA_DIR, если меняли
+docker compose stop
+cd data/serverfiles/zps/addons
 sudo rm -r metamod sourcemod metamod.vdf metamod_x64.vdf
 cd -
 sudo ./setup.sh
-docker compose up -d           # Podman: sudo systemctl start lgsm-zps
+docker compose up -d
 sudo ./setup.sh --finish
 ```
+
+- Если меняли `DATA_DIR`, в строке с `cd` укажите свой путь.
+- В Podman замените команды: `sudo systemctl stop lgsm-zps` вместо `docker compose stop` и `sudo systemctl start lgsm-zps` вместо `docker compose up -d`.
 
 <a id="ru-updates"></a>
 ## 🔄 Обновления
