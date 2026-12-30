@@ -1,6 +1,9 @@
-// chat_messages.as
-// Writes one message to the chat every 2 minutes, in order, then starts over.
-// setup.sh puts SERVER_NAME from .env into the text. Colors: {red}, {yellow}, {limegreen}, {blue}, {default}.
+// EN: chat_messages.as
+//   Writes one message to the chat every 2 minutes, in order, then starts over.
+//   setup.sh puts SERVER_NAME from .env into the text. Colors: {red}, {yellow}, {limegreen}, {blue}, {default}.
+// RU: плагин chat_messages.as
+//   Каждые 2 минуты пишет в чат одно сообщение, по порядку, затем начинает сначала.
+//   setup.sh подставляет в текст SERVER_NAME из .env. Цвета: {red}, {yellow}, {limegreen}, {blue}, {default}.
 
 const float SECONDS_BETWEEN = 120.0f;
 

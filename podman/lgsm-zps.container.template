@@ -1,6 +1,9 @@
-# Podman Quadlet unit for the Zombie Panic! Source server.
-# "setup.sh --podman" renders it to /etc/containers/systemd/@CONTAINER_NAME@.container
-# and systemd turns it into @CONTAINER_NAME@.service.
+# EN: Podman Quadlet unit for the Zombie Panic! Source server.
+#   "setup.sh --podman" renders it to /etc/containers/systemd/@CONTAINER_NAME@.container
+#   and systemd turns it into @CONTAINER_NAME@.service.
+# RU: Юнит Podman Quadlet для сервера Zombie Panic! Source.
+#   "setup.sh --podman" создаёт из него /etc/containers/systemd/@CONTAINER_NAME@.container,
+#   а systemd превращает его в @CONTAINER_NAME@.service.
 
 [Unit]
 Description=Zombie Panic! Source dedicated server (LinuxGSM)
@@ -9,18 +12,25 @@ After=network-online.target
 
 [Container]
 ContainerName=@CONTAINER_NAME@
-# Pinned by digest, see IMAGE in .env. No AutoUpdate on purpose.
+# EN: Pinned by digest, see IMAGE in .env. No AutoUpdate on purpose.
+# RU: Закреплён по digest, см. IMAGE в .env. AutoUpdate нет намеренно.
 Image=@IMAGE@
-# No core dumps: a crash loop would fill the disk
+# EN: No core dumps: a crash loop would fill the disk
+# RU: Без дампов памяти (core dump): при падениях по кругу они заполнили бы диск
 Ulimit=core=0
-# Same as on our own servers. The default seccomp profile was not tested with this game
+# EN: Same as on our own servers. The default seccomp profile was not tested with this game
+# RU: Так же, как на наших серверах. Стандартный профиль seccomp с этой игрой не проверялся
 SeccompProfile=unconfined
-# Game and server browser. RCON (TCP on the same port) is not published on purpose.
+# EN: Game and server browser. RCON (TCP on the same port) is not published on purpose.
+# RU: Игра и список серверов. RCON (TCP на том же порту) не опубликован намеренно.
 PublishPort=@PORT@:@PORT@/udp
 Volume=@DATA_DIR@:/data:Z
-# srcds_run restarts a crashed srcds_linux every 10 seconds, so "the process exists" is not enough:
-# healthy = the same process has been alive for 60+ seconds and is not a zombie.
-# The first 10 minutes always count as healthy (update check, game start). $$ is $ for systemd.
+# EN: srcds_run restarts a crashed srcds_linux every 10 seconds, so "the process exists" is not enough:
+#   healthy = the same process has been alive for 60+ seconds and is not a zombie.
+#   The first 10 minutes always count as healthy (update check, game start). $$ is $ for systemd.
+# RU: srcds_run перезапускает упавший srcds_linux каждые 10 секунд, поэтому «процесс есть» недостаточно:
+#   healthy = один и тот же процесс живёт 60 секунд и дольше и это не зомби.
+#   Первые 10 минут всегда считаются healthy (проверка обновлений, запуск игры). $$ для systemd означает $.
 HealthCmd=p=$$(pgrep -xo srcds_linux) && [ $$(ps -o etimes= -p $$p) -ge 60 ] && ps -o stat= -p $$p | grep -qv Z || [ $$(ps -o etimes= -p 1) -lt 600 ]
 HealthInterval=90s
 HealthTimeout=10s
@@ -31,7 +41,8 @@ LogDriver=journald
 
 [Service]
 Restart=always
-# The first start may have to pull the image
+# EN: The first start may have to pull the image
+# RU: При первом запуске может понадобиться скачать образ
 TimeoutStartSec=900
 
 [Install]

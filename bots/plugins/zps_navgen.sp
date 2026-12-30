@@ -1,12 +1,21 @@
-// zps_navgen.sp
-// Batch nav mesh generation for NavBot on a dedicated server.
-// sm_nav_generate is rejected on a dedicated ZPS server (command-client check), the
-// NavBotNavMesh.Generate() native is not. With sm_navgen_auto 1 the plugin walks
-// mapcycle.txt: on each map without a nav file it generates, waits for the mesh to
-// load, then changes to the next map lacking one. Sets sm_navgen_auto 0 when done.
-// 1.1.0: writes <map>.failed before generating and removes it on success - if the
-// server crashes mid-generation (zpo_frozenheart segfaults NavBot) the map is skipped.
-// 1.1.2: sm_navgen_timeout, so a map that never gets a mesh does not block the queue.
+// EN: zps_navgen.sp
+//   Batch nav mesh generation for NavBot on a dedicated server.
+//   sm_nav_generate is rejected on a dedicated ZPS server (command-client check), the
+//   NavBotNavMesh.Generate() native is not. With sm_navgen_auto 1 the plugin walks
+//   mapcycle.txt: on each map without a nav file it generates, waits for the mesh to
+//   load, then changes to the next map lacking one. Sets sm_navgen_auto 0 when done.
+//   1.1.0: writes <map>.failed before generating and removes it on success - if the
+//   server crashes mid-generation (zpo_frozenheart segfaults NavBot) the map is skipped.
+//   1.1.2: sm_navgen_timeout, so a map that never gets a mesh does not block the queue.
+// RU: плагин zps_navgen.sp
+//   Пакетная генерация навмешей для NavBot на выделенном сервере.
+//   sm_nav_generate на выделенном сервере ZPS отклоняется (проверка клиента команды), а
+//   функция NavBotNavMesh.Generate() работает. С sm_navgen_auto 1 плагин идёт по
+//   mapcycle.txt: на каждой карте без навмеша запускает генерацию, ждёт загрузки
+//   навмеша и переходит на следующую карту без него. В конце ставит sm_navgen_auto 0.
+//   1.1.0: перед генерацией записывает <map>.failed и удаляет его при успехе: если
+//   сервер упал во время генерации (zpo_frozenheart роняет NavBot), карта пропускается.
+//   1.1.2: sm_navgen_timeout, чтобы карта, для которой навмеш не появляется, не держала очередь.
 #include <sourcemod>
 #include <navbot>
 
@@ -46,7 +55,8 @@ bool NavFile(const char[] map, const char[] ext)
 	return FileExists(p);
 }
 
-// done = mesh saved, or a previous attempt crashed the server (.failed left behind)
+// EN: done = mesh saved, or a previous attempt crashed the server (.failed left behind)
+// RU: готово = навмеш сохранён или прошлая попытка уронила сервер (остался .failed)
 bool HasNav(const char[] map) { return NavFile(map, "smnav") || NavFile(map, "failed"); }
 
 public Action Timer_Tick(Handle t)
@@ -55,14 +65,15 @@ public Action Timer_Tick(Handle t)
 	char map[64]; GetCurrentMap(map, sizeof(map));
 	if (g_bStarted && !NavFile(map, "smnav") && GetEngineTime() - g_flStart > g_cvTimeout.FloatValue)
 	{
-		// no mesh and no crash, for example "no walkable space": <map>.failed stays, the map is skipped
+		// EN: no mesh and no crash, for example "no walkable space": <map>.failed stays, the map is skipped
+		// RU: нет ни навмеша, ни падения, например "no walkable space": <map>.failed остаётся, карта пропускается
 		LogError("[NavGen] %s: no nav mesh after %.0f s, skipped", map, g_cvTimeout.FloatValue);
 		g_bStarted = false;
 	}
 	if (g_bStarted ? !NavFile(map, "smnav") : !HasNav(map))
 	{
 		if (!g_bStarted) StartGen();
-		return Plugin_Continue; // still generating
+		return Plugin_Continue; // still generating · генерация ещё идёт
 	}
 	if (g_bStarted)
 	{
@@ -71,14 +82,15 @@ public Action Timer_Tick(Handle t)
 		DeleteFile(p);
 		LogMessage("[NavGen] %s done in %.0f s", map, GetEngineTime() - g_flStart); g_bStarted = false;
 	}
-	// current map has a mesh: move on to the next mapcycle map without one
+	// EN: current map has a mesh: move on to the next mapcycle map without one
+	// RU: у текущей карты навмеш есть: переходим к следующей карте из mapcycle без навмеша
 	File f = OpenFile("mapcycle.txt", "r");
 	if (f == null) { LogError("[NavGen] cannot open mapcycle.txt"); return Plugin_Continue; }
 	char line[64]; bool found = false;
 	while (f.ReadLine(line, sizeof(line)))
 	{
 		TrimString(line);
-		if (line[0] == 0 || line[0] == 47) continue; // skip empty and // comment lines
+		if (line[0] == 0 || line[0] == 47) continue; // skip empty and // comment lines · пропустить пустые строки и комментарии //
 		if (!HasNav(line) && IsMapValid(line)) { found = true; break; }
 	}
 	delete f;

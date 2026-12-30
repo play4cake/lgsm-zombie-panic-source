@@ -1,32 +1,43 @@
 ##################################
-# LinuxGSM config for Zombie Panic! Source (zpsserver).
-# Rendered by setup.sh from .env. Edit .env and run setup.sh again,
-# don't edit the rendered file by hand: it is overwritten every time.
-# Docs: https://docs.linuxgsm.com/configuration/start-parameters
+# EN: LinuxGSM config for Zombie Panic! Source (zpsserver).
+#   Rendered by setup.sh from .env. Edit .env and run setup.sh again,
+#   don't edit the rendered file by hand: it is overwritten every time.
+#   Docs: https://docs.linuxgsm.com/configuration/start-parameters
+# RU: Конфиг LinuxGSM для Zombie Panic! Source (zpsserver).
+#   Создаётся скриптом setup.sh из .env. Измените .env и снова запустите setup.sh,
+#   готовый файл вручную не правьте: он каждый раз перезаписывается.
+#   Документация: https://docs.linuxgsm.com/configuration/start-parameters
 ##################################
 
-## Server
-# Name in the server browser (also set in the game's own zpsserver.cfg)
+## Server · Сервер
+# EN: Name in the server browser (also set in the game's own zpsserver.cfg)
+# RU: Имя в списке серверов (задаётся ещё и в собственном zpsserver.cfg игры)
 servername="@SERVER_NAME@"
-# Leave 0.0.0.0 inside a container
+# EN: Leave 0.0.0.0 inside a container
+# RU: Внутри контейнера оставьте 0.0.0.0
 ip="0.0.0.0"
-# Game port (UDP). The client and SourceTV ports are not published
+# EN: Game port (UDP). The client and SourceTV ports are not published
+# RU: Игровой порт (UDP). Порты клиента и SourceTV не опубликованы
 port="@PORT@"
 clientport="@CLIENT_PORT@"
 sourcetvport="@TV_PORT@"
-# First map after start
+# EN: First map after start
+# RU: Первая карта после запуска
 defaultmap="@DEFAULT_MAP@"
 maxplayers="@MAX_PLAYERS@"
-# Game Server Login Token (app id 17500): https://steamcommunity.com/dev/managegameservers
+# EN: Game Server Login Token (app id 17500): https://steamcommunity.com/dev/managegameservers
+# RU: Game Server Login Token, токен сервера (app id 17500): https://steamcommunity.com/dev/managegameservers
 gslt="@GSLT@"
 
-# LinuxGSM does not pass the token to this game by itself, so it is added here
+# EN: LinuxGSM does not pass the token to this game by itself, so it is added here
+# RU: Сам LinuxGSM не передаёт токен этой игре, поэтому он добавлен здесь
 startparameters="-game zps -strictportbind -ip ${ip} -port ${port} +clientport ${clientport} +tv_port ${sourcetvport} +hostname '${servername}' ${gslt:++sv_setsteamaccount ${gslt}} +map ${defaultmap} +servercfgfile ${servercfg} -maxplayers ${maxplayers}"
 
-## LinuxGSM
+## LinuxGSM · Настройки LinuxGSM
 stats="off"
 displayip="0.0.0.0"
-# Update the game on every start (plus the hourly update check inside the image)
+# EN: Update the game on every start (plus the hourly update check inside the image)
+# RU: Обновлять игру при каждом запуске (плюс ежечасная проверка обновлений внутри образа)
 updateonstart="on"
 consolelogging="on"
 logdays="@LOG_DAYS@"
@@ -35,11 +46,11 @@ ansi="on"
 sleeptime="0.5"
 steammaster="true"
 
-## Query
+## Query · Запросы
 querymode="2"
 querytype="protocol-valve"
 
-## Game details, do not edit
+## Game details, do not edit · Сведения об игре, не менять
 gamename="Zombie Panic! Source"
 engine="source"
 glibc="2.15"

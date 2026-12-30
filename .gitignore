@@ -1,14 +1,14 @@
-# real settings (GSLT, passwords) stay local
+# real settings (GSLT, passwords) stay local · настоящие настройки (GSLT, пароли) остаются на месте
 .env*
 !.env.example
-# game files, configs with secrets, logs
+# game files, configs with secrets, logs · файлы игры, конфиги с секретами, журналы
 data/
 data-*/
-# compiled plugins and downloaded archives
+# compiled plugins and downloaded archives · собранные плагины и скачанные архивы
 *.smx
 *.tar.gz
 *.deb
-# editor and OS files
+# editor and OS files · файлы редакторов и системы
 .DS_Store
 Thumbs.db
 .vscode/
